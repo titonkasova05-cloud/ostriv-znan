@@ -366,7 +366,9 @@ async function loadTeacherGames(){
     const item=document.createElement("article");item.className="game-admin-item";
     const title=document.createElement("h3");title.textContent=game.title;
     const meta=document.createElement("p");meta.className="note";meta.textContent=game.category;
-    const open=document.createElement("a");open.className="game-public-link";open.textContent="Відкрити гру";open.target="_blank";open.rel="noopener noreferrer";open.href=supabaseClient.storage.from("games").getPublicUrl(game.storage_path).data.publicUrl;
+    const open=document.createElement("a");open.className="game-public-link";open.textContent="Відкрити гру";open.target="_blank";open.rel="noopener noreferrer";open.href=game.title==="Знайди чарівні перлини"
+      ? "/znaydy-charivni-perlyny.html"
+      : supabaseClient.storage.from("games").getPublicUrl(game.storage_path).data.publicUrl;
     const remove=document.createElement("button");remove.type="button";remove.className="button light";remove.textContent="Видалити";
     remove.addEventListener("click",async()=>{
       if(!confirm("Видалити гру «"+game.title+"»?"))return;
