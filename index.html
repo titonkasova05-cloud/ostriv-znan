@@ -77,6 +77,21 @@ input:focus{outline:2px solid #9bd3ae;border-color:var(--green)}.status{min-heig
 .avatar-status{min-height:25px;text-align:center;color:var(--green);font-weight:bold}
 @media(max-width:700px){.avatar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+.game-admin-page{max-width:1100px;margin:28px auto;padding:0 20px}
+.game-admin-hero{padding:26px;border-radius:24px;background:linear-gradient(120deg,#e9f8ec,#f0eaff,#fff2df);margin-bottom:20px}
+.game-admin-layout{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.game-admin-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 5px 18px #28533f08}
+.game-admin-panel h2{margin-top:0}
+.game-admin-panel textarea{width:100%;min-height:90px;padding:12px;border:1px solid #cbdccf;border-radius:12px;font:inherit;resize:vertical}
+.game-admin-panel select{width:100%;padding:13px 14px;border:1px solid #cbdccf;border-radius:12px;background:#fff;color:var(--deep);font:inherit}
+.game-admin-list{display:grid;gap:12px}
+.game-admin-item{padding:15px;border:1px solid var(--line);border-radius:15px;background:#fbfdf9}
+.game-admin-item h3{margin:0 0 6px}
+.game-public-list{display:grid;gap:8px;margin-top:12px}
+.game-public-link{display:inline-block;padding:9px 13px;border-radius:18px;background:#eff8f1;color:var(--green);font-weight:bold;overflow-wrap:anywhere}
+@media(max-width:760px){.game-admin-layout{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -99,12 +114,12 @@ input:focus{outline:2px solid #9bd3ae;border-color:var(--green)}.status{min-heig
   </div>
   <div class="games-toolbar"><h2>Обери розділ</h2><span class="note">Для дітей 5–6 років</span></div>
   <div class="games-grid">
-    <article class="game-category"><div class="category-art mint">🔤</div><div class="category-body"><h2>Мовленнєві ігри</h2><p>Звуки, слова, мовлення, складання розповідей та розвиток словника.</p><div class="category-meta">Мова та спілкування</div><a class="category-button" href="/%D0%97%D0%BB%D1%96%D0%BF%D0%B8%20%D1%81%D0%BD%D1%96%D0%B3%D0%BE%D0%B2%D0%B8%D0%BA%D0%B0.html" target="_blank" rel="noopener noreferrer">❄️ Зліпи сніговика</a><a class="category-button" href="/znaydy-charivni-perlyny.html" target="_blank" rel="noopener noreferrer">💎 Знайди чарівні перлини</a></div></article>
-    <article class="game-category"><div class="category-art lilac">🔢</div><div class="category-body"><h2>Математичні ігри</h2><p>Лічба, числа, порівняння, геометричні фігури та просторові уявлення.</p><div class="category-meta">Логіко-математичний розвиток</div><button class="category-button" disabled>Ігри готуються</button></div></article>
-    <article class="game-category"><div class="category-art peach">🌿</div><div class="category-body"><h2>Пізнаємо світ</h2><p>Тварини, рослини, пори року, явища природи та навколишній світ.</p><div class="category-meta">Дослідження та відкриття</div><button class="category-button" disabled>Ігри готуються</button></div></article>
-    <article class="game-category"><div class="category-art peach">🧩</div><div class="category-body"><h2>Логічні ігри</h2><p>Увага, пам’ять, класифікація, послідовності та пошук закономірностей.</p><div class="category-meta">Мислення та увага</div><button class="category-button" disabled>Ігри готуються</button></div></article>
-    <article class="game-category"><div class="category-art lilac">🎨</div><div class="category-body"><h2>Творча майстерня</h2><p>Фантазія, кольори, творчі вибори та завдання з відкритими відповідями.</p><div class="category-meta">Уява та творчість</div><button class="category-button" disabled>Ігри готуються</button></div></article>
-    <article class="game-category"><div class="category-art mint">🎵</div><div class="category-body"><h2>Руханки та музика</h2><p>Рухливі паузи, ритм, музичні завдання та веселі вправи.</p><div class="category-meta">Рух і відпочинок</div><button class="category-button" disabled>Ігри готуються</button></div></article>
+    <article class="game-category"><div class="category-art mint">🔤</div><div class="category-body"><h2>Мовленнєві ігри</h2><p>Звуки, слова, мовлення, складання розповідей та розвиток словника.</p><div class="category-meta">Мова та спілкування</div><a class="category-button" href="/%D0%97%D0%BB%D1%96%D0%BF%D0%B8%20%D1%81%D0%BD%D1%96%D0%B3%D0%BE%D0%B2%D0%B8%D0%BA%D0%B0.html" target="_blank" rel="noopener noreferrer">❄️ Зліпи сніговика</a><a class="category-button" href="/znaydy-charivni-perlyny.html" target="_blank" rel="noopener noreferrer">💎 Знайди чарівні перлини</a><div class="game-public-list" id="publicGamesSpeech"></div></div></article>
+    <article class="game-category"><div class="category-art lilac">🔢</div><div class="category-body"><h2>Математичні ігри</h2><p>Лічба, числа, порівняння, геометричні фігури та просторові уявлення.</p><div class="category-meta">Логіко-математичний розвиток</div><button class="category-button" disabled>Ігри готуються</button><div class="game-public-list" id="publicGamesMath"></div></div></article>
+    <article class="game-category"><div class="category-art peach">🌿</div><div class="category-body"><h2>Пізнаємо світ</h2><p>Тварини, рослини, пори року, явища природи та навколишній світ.</p><div class="category-meta">Дослідження та відкриття</div><button class="category-button" disabled>Ігри готуються</button><div class="game-public-list" id="publicGamesWorld"></div></div></article>
+    <article class="game-category"><div class="category-art peach">🧩</div><div class="category-body"><h2>Логічні ігри</h2><p>Увага, пам’ять, класифікація, послідовності та пошук закономірностей.</p><div class="category-meta">Мислення та увага</div><button class="category-button" disabled>Ігри готуються</button><div class="game-public-list" id="publicGamesLogic"></div></div></article>
+    <article class="game-category"><div class="category-art lilac">🎨</div><div class="category-body"><h2>Творча майстерня</h2><p>Фантазія, кольори, творчі вибори та завдання з відкритими відповідями.</p><div class="category-meta">Уява та творчість</div><button class="category-button" disabled>Ігри готуються</button><div class="game-public-list" id="publicGamesCreative"></div></div></article>
+    <article class="game-category"><div class="category-art mint">🎵</div><div class="category-body"><h2>Руханки та музика</h2><p>Рухливі паузи, ритм, музичні завдання та веселі вправи.</p><div class="category-meta">Рух і відпочинок</div><button class="category-button" disabled>Ігри готуються</button><div class="game-public-list" id="publicGamesMusic"></div></div></article>
   </div>
   <div class="games-footnote">💡 <strong>Зверни увагу:</strong> зараз ми створили структуру бібліотеки. Ігри додаватимемо поступово — твої готові матеріали можна буде розмістити у відповідних розділах.</div>
 </section>
@@ -175,20 +190,46 @@ input:focus{outline:2px solid #9bd3ae;border-color:var(--green)}.status{min-heig
 <div class="top-actions"><button class="button light" id="openLibraryFromDashboard">📚 Бібліотека занять</button><button class="button light" id="openGamesFromDashboard">🎮 Навчальні ігри</button><button class="button light" id="refreshDashboard">Оновити</button><button class="button" id="logoutButton">Вийти</button></div></div>
 <div class="dash-grid"><article class="dash-card mint"><h3>👧 Моя група</h3><div class="metric" id="childrenCount">—</div><p>Дітей у групі</p><button class="button light" id="openChildrenCard">Мої вихованці</button></article>
 <article class="dash-card lilac"><h3>📚 Заняття</h3><div class="metric" id="lessonsCount">0</div><p>Збережені заняття</p><button class="button light" id="openLibraryCard">Відкрити бібліотеку</button></article>
-<article class="dash-card peach"><h3>🎮 Ігри</h3><div class="metric">0</div><p>Навчальні ігри</p><p class="note">Тут з’являться ігри для дітей.</p></article>
+<article class="dash-card peach"><h3>🎮 Ігри</h3><div class="metric" id="teacherGamesCount">0</div><p>Навчальні ігри</p><button class="button light" id="openGameAdminCard" type="button">➕ Додати гру</button></article>
 <article class="dash-card lilac"><h3>🖍️ Роботи дітей</h3><p>Перегляд і перевірка дитячих робіт.</p></article>
 <article class="dash-card mint"><h3>🍌 Нагороди острова</h3><p>Банани, відзнаки та історія нагород.</p></article>
 <article class="dash-card peach"><h3>🧭 Події острова</h3><p>Календар занять, свят і важливих подій.</p></article></div>
 <p class="note" id="dashboardStatus" role="status" aria-live="polite"></p></section>
+
+<section id="gameAdminView" class="game-admin-page hidden">
+  <button class="button light games-back" id="gameAdminBackDashboard" type="button">← До кабінету</button>
+  <div class="game-admin-hero"><p>🌴 Острів знань · Простір учителя</p><h1>🎮 Керування навчальними іграми</h1><p>Завантаж HTML-гру, додай назву й обери галявину. Опубліковані ігри з’являться у відповідному розділі для дітей.</p></div>
+  <div class="game-admin-layout">
+    <section class="game-admin-panel"><h2>➕ Додати гру</h2>
+      <form id="gameUploadForm">
+        <label for="gameTitle">Назва гри</label><input id="gameTitle" maxlength="120" required placeholder="Наприклад: Подорож у світ чисел">
+        <label for="gameDescription">Короткий опис</label><textarea id="gameDescription" maxlength="500" placeholder="Про що ця гра? (необов’язково)"></textarea>
+        <label for="gameCategory">Розділ</label>
+        <select id="gameCategory" required>
+          <option value="Мовленнєві ігри">Мовленнєві ігри</option>
+          <option value="Математичні ігри">Математичні ігри</option>
+          <option value="Пізнаємо світ">Пізнаємо світ</option>
+          <option value="Логічні ігри">Логічні ігри</option>
+          <option value="Творча майстерня">Творча майстерня</option>
+          <option value="Руханки та музика">Руханки та музика</option>
+        </select>
+        <label for="gameFile">HTML-файл гри (до 5 МБ)</label><input id="gameFile" type="file" accept=".html,text/html" required>
+        <button class="button" id="uploadGameButton" type="submit">Завантажити гру</button>
+        <p class="status" id="gameUploadStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="game-admin-panel"><h2>🗂️ Мої завантажені ігри</h2><div id="teacherGamesList" class="game-admin-list"><div class="library-empty">Завантажуємо список…</div></div></section>
+  </div>
+</section>
 </main><footer>🌴 Острів знань · Навчатися цікаво!</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://ihflezshqjtwdmwvqcvi.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_0aVHjb09aSiieOgdXm9qBg_joJDy3Ea";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const homeView=document.getElementById("homeView"),loginView=document.getElementById("loginView"),dashboardView=document.getElementById("dashboardView"),gamesView=document.getElementById("gamesView"),libraryView=document.getElementById("libraryView"),childrenView=document.getElementById("childrenView"),childView=document.getElementById("childView");
+const homeView=document.getElementById("homeView"),loginView=document.getElementById("loginView"),dashboardView=document.getElementById("dashboardView"),gamesView=document.getElementById("gamesView"),libraryView=document.getElementById("libraryView"),childrenView=document.getElementById("childrenView"),childView=document.getElementById("childView"),gameAdminView=document.getElementById("gameAdminView");
 const loginStatus=document.getElementById("loginStatus"),loginButton=document.getElementById("loginButton");
-function showView(view){homeView.classList.toggle("hidden",view!=="home");loginView.classList.toggle("hidden",view!=="login");dashboardView.classList.toggle("hidden",view!=="dashboard");gamesView.classList.toggle("hidden",view!=="games");libraryView.classList.toggle("hidden",view!=="library");childrenView.classList.toggle("hidden",view!=="children");childView.classList.toggle("hidden",view!=="child");window.scrollTo({top:0,behavior:"smooth"});}
+function showView(view){homeView.classList.toggle("hidden",view!=="home");loginView.classList.toggle("hidden",view!=="login");dashboardView.classList.toggle("hidden",view!=="dashboard");gamesView.classList.toggle("hidden",view!=="games");libraryView.classList.toggle("hidden",view!=="library");childrenView.classList.toggle("hidden",view!=="children");childView.classList.toggle("hidden",view!=="child");gameAdminView.classList.toggle("hidden",view!=="gameAdmin");window.scrollTo({top:0,behavior:"smooth"});}
 
 document.getElementById("childLink").addEventListener("click",e=>{e.preventDefault();showView("child");});
 document.getElementById("childBackHome").addEventListener("click",()=>showView("home"));
@@ -218,8 +259,8 @@ document.getElementById("confirmAvatar").addEventListener("click",async()=>{
 
 document.getElementById("teacherLink").addEventListener("click",async e=>{e.preventDefault();const {data:{session}}=await supabaseClient.auth.getSession();if(session){showView("dashboard");await loadDashboard();}else{loginStatus.textContent="";showView("login");}});
 document.getElementById("backHome").addEventListener("click",()=>showView("home"));
-document.getElementById("gamesLink").addEventListener("click",e=>{e.preventDefault();showView("games");});
-document.getElementById("homeGamesButton").addEventListener("click",e=>{e.preventDefault();showView("games");});
+document.getElementById("gamesLink").addEventListener("click",async e=>{e.preventDefault();showView("games");await loadPublicGames();});
+document.getElementById("homeGamesButton").addEventListener("click",async e=>{e.preventDefault();showView("games");await loadPublicGames();});
 document.getElementById("gamesBackHome").addEventListener("click",()=>showView("home"));
 document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();loginButton.disabled=true;loginStatus.textContent="Перевіряємо дані для входу…";
 const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
@@ -232,7 +273,8 @@ if(groupError||!groups||!groups.length){document.getElementById("groupName").tex
 const group=groups[0];currentGroupId=group.id;document.getElementById("groupName").textContent="Група: "+group.group_name+" · Максимум дітей: "+group.max_children;
 const {count,error:childrenError}=await supabaseClient.from("child_profiles").select("id",{count:"exact",head:true}).eq("group_id",group.id).eq("is_active",true);
 if(childrenError){document.getElementById("childrenCount").textContent="—";status.textContent="Групу завантажено. Кількість дітей поки недоступна: "+childrenError.message;}
-else{document.getElementById("childrenCount").textContent=count??0;status.textContent="Дані групи успішно завантажено.";}}
+else{document.getElementById("childrenCount").textContent=count??0;status.textContent="Дані групи успішно завантажено.";}
+const {data:{user}}=await supabaseClient.auth.getUser();if(user){const {count:gamesCount}=await supabaseClient.from("games").select("id",{count:"exact",head:true}).eq("owner_id",user.id);document.getElementById("teacherGamesCount").textContent=gamesCount??0;}}
 
 async function openChildren(){showView("children");document.getElementById("childFormStatus").textContent="";await loadChildren();}
 async function loadChildren(){
@@ -285,6 +327,78 @@ async function loadLessons(){
 }
 function escapeLessonText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function escapeLessonAttr(value){return escapeLessonText(value);}
+
+const gameCategoryTargets={
+  "Мовленнєві ігри":"publicGamesSpeech",
+  "Математичні ігри":"publicGamesMath",
+  "Пізнаємо світ":"publicGamesWorld",
+  "Логічні ігри":"publicGamesLogic",
+  "Творча майстерня":"publicGamesCreative",
+  "Руханки та музика":"publicGamesMusic"
+};
+async function loadPublicGames(){
+  Object.values(gameCategoryTargets).forEach(id=>{const el=document.getElementById(id);if(el)el.replaceChildren();});
+  const {data,error}=await supabaseClient.from("games").select("id,title,description,category,storage_path").eq("is_published",true).order("created_at",{ascending:false});
+  if(error){console.warn("Не вдалося завантажити каталог ігор:",error.message);return;}
+  (data||[]).forEach(game=>{
+    const target=document.getElementById(gameCategoryTargets[game.category]);
+    if(!target)return;
+    const {data:urlData}=supabaseClient.storage.from("games").getPublicUrl(game.storage_path);
+    const link=document.createElement("a");link.className="game-public-link";link.href=urlData.publicUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="▶ "+game.title;
+    if(game.description)link.title=game.description;
+    target.appendChild(link);
+  });
+}
+async function loadTeacherGames(){
+  const list=document.getElementById("teacherGamesList");list.replaceChildren();
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user){list.textContent="Увійди до кабінету вчителя, щоб керувати іграми.";return;}
+  const {data,error}=await supabaseClient.from("games").select("id,title,description,category,storage_path,created_at").eq("owner_id",user.id).order("created_at",{ascending:false});
+  if(error){list.textContent="Не вдалося завантажити ігри: "+error.message;return;}
+  document.getElementById("teacherGamesCount").textContent=(data||[]).length;
+  if(!data?.length){list.innerHTML='<div class="library-empty">Тут поки немає ігор. Завантаж першу за допомогою форми.</div>';return;}
+  data.forEach(game=>{
+    const item=document.createElement("article");item.className="game-admin-item";
+    const title=document.createElement("h3");title.textContent=game.title;
+    const meta=document.createElement("p");meta.className="note";meta.textContent=game.category;
+    const open=document.createElement("a");open.className="game-public-link";open.textContent="Відкрити гру";open.target="_blank";open.rel="noopener noreferrer";open.href=supabaseClient.storage.from("games").getPublicUrl(game.storage_path).data.publicUrl;
+    const remove=document.createElement("button");remove.type="button";remove.className="button light";remove.textContent="Видалити";
+    remove.addEventListener("click",async()=>{
+      if(!confirm("Видалити гру «"+game.title+"»?"))return;
+      remove.disabled=true;
+      const {error:storageError}=await supabaseClient.storage.from("games").remove([game.storage_path]);
+      if(storageError){remove.disabled=false;alert("Не вдалося видалити файл: "+storageError.message);return;}
+      const {error:dbError}=await supabaseClient.from("games").delete().eq("id",game.id);
+      if(dbError){alert("Файл видалено, але запис каталогу не вдалося прибрати: "+dbError.message);}
+      await loadTeacherGames();await loadPublicGames();
+    });
+    item.append(title,meta,open,remove);list.appendChild(item);
+  });
+}
+document.getElementById("gameUploadForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const button=document.getElementById("uploadGameButton"),status=document.getElementById("gameUploadStatus"),file=document.getElementById("gameFile").files[0];
+  const title=document.getElementById("gameTitle").value.trim(),description=document.getElementById("gameDescription").value.trim(),category=document.getElementById("gameCategory").value;
+  if(!file){status.textContent="Обери HTML-файл гри.";return;}
+  if(!file.name.toLowerCase().endsWith(".html")){status.textContent="Потрібно завантажити файл із розширенням .html";return;}
+  if(file.size>5*1024*1024){status.textContent="Файл завеликий. Максимальний розмір — 5 МБ.";return;}
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user){status.textContent="Сесія завершилася. Увійди до кабінету ще раз.";return;}
+  button.disabled=true;status.textContent="Завантажуємо гру…";
+  const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const storagePath=user.id+"/"+crypto.randomUUID()+"-"+cleanName;
+  try{
+    const {error:uploadError}=await supabaseClient.storage.from("games").upload(storagePath,file,{contentType:"text/html",upsert:false});
+    if(uploadError){status.textContent="Не вдалося завантажити файл: "+uploadError.message;button.disabled=false;return;}
+    const {error:insertError}=await supabaseClient.from("games").insert({title,description:description||null,category,storage_path:storagePath,is_published:true});
+    if(insertError){await supabaseClient.storage.from("games").remove([storagePath]);status.textContent="Файл завантажено, але не вдалося додати гру до каталогу: "+insertError.message;button.disabled=false;return;}
+    document.getElementById("gameUploadForm").reset();status.textContent="Гру успішно завантажено й опубліковано! Вона вже з’явиться у вибраному розділі.";
+    await loadTeacherGames();await loadPublicGames();
+  }catch(err){status.textContent="Сталася помилка під час завантаження. Спробуй ще раз.";}
+  button.disabled=false;
+});
+async function openGameAdmin(){showView("gameAdmin");document.getElementById("gameUploadStatus").textContent="";await loadTeacherGames();}
+document.getElementById("gameAdminBackDashboard").addEventListener("click",async()=>{showView("dashboard");await loadDashboard();});
 document.getElementById("lessonForm").addEventListener("submit",async e=>{
  e.preventDefault();const button=document.getElementById("saveLessonButton"),status=document.getElementById("lessonStatus");
  if(!currentGroupId){status.textContent="Не знайдено навчальну групу. Повернися до кабінету й онови дані.";return;}
@@ -298,7 +412,8 @@ document.getElementById("lessonForm").addEventListener("submit",async e=>{
 document.getElementById("openLibraryFromDashboard").addEventListener("click",openLibrary);
 document.getElementById("openLibraryCard").addEventListener("click",openLibrary);
 document.getElementById("libraryBackDashboard").addEventListener("click",async()=>{showView("dashboard");await loadDashboard();});
-document.getElementById("openGamesFromDashboard").addEventListener("click",()=>showView("games"));
+document.getElementById("openGamesFromDashboard").addEventListener("click",async()=>{showView("games");await loadPublicGames();});
+document.getElementById("openGameAdminCard").addEventListener("click",openGameAdmin);
 document.getElementById("refreshDashboard").addEventListener("click",loadDashboard);
 document.getElementById("logoutButton").addEventListener("click",async()=>{await supabaseClient.auth.signOut();showView("home");});
 supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session&&!dashboardView.classList.contains("hidden"))loadDashboard();});
