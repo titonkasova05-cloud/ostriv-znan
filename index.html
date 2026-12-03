@@ -344,7 +344,12 @@ async function loadPublicGames(){
     const target=document.getElementById(gameCategoryTargets[game.category]);
     if(!target)return;
     const {data:urlData}=supabaseClient.storage.from("games").getPublicUrl(game.storage_path);
-    const link=document.createElement("a");link.className="game-public-link";link.href=urlData.publicUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="▶ "+game.title;
+    const link=document.createElement("a");link.className="game-public-link";
+    // Для цієї гри використовуємо перевірене посилання на робочий HTML-файл сайту.
+    link.href=game.title==="Знайди чарівні перлини"
+      ? "/znaydy-charivni-perlyny.html"
+      : urlData.publicUrl;
+    link.target="_blank";link.rel="noopener noreferrer";link.textContent="▶ "+game.title;
     if(game.description)link.title=game.description;
     target.appendChild(link);
   });
