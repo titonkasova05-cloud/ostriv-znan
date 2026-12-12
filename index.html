@@ -213,8 +213,10 @@ input:focus{outline:2px solid #9bd3ae;border-color:var(--green)}.status{min-heig
           <option value="Творча майстерня">Творча майстерня</option>
           <option value="Руханки та музика">Руханки та музика</option>
         </select>
-        <label for="gameFile">HTML-файл гри (до 5 МБ)</label><input id="gameFile" type="file" accept=".html,text/html" required>
-        <button class="button" id="uploadGameButton" type="submit">Завантажити гру</button>
+        <label for="gameFile">HTML-файл гри (до 5 МБ, необов’язково)</label><input id="gameFile" type="file" accept=".html,text/html">
+        <label for="gameExternalUrl">Або посилання на гру</label><input id="gameExternalUrl" type="url" placeholder="https://..." inputmode="url">
+        <p class="note">Обери лише один спосіб: завантаж HTML-файл або додай посилання на гру з іншого сервісу.</p>
+        <button class="button" id="uploadGameButton" type="submit">Додати гру</button>
         <p class="status" id="gameUploadStatus" role="status" aria-live="polite"></p>
       </form>
     </section>
@@ -343,12 +345,15 @@ async function loadPublicGames(){
   (data||[]).forEach(game=>{
     const target=document.getElementById(gameCategoryTargets[game.category]);
     if(!target)return;
-    const {data:urlData}=supabaseClient.storage.from("games").getPublicUrl(game.storage_path);
+    const isExternal=String(game.storage_path||"").startsWith("external:");
+    const {data:urlData}=isExternal?{data:{publicUrl:""}}:supabaseClient.storage.from("games").getPublicUrl(game.storage_path);
     const link=document.createElement("a");link.className="game-public-link";
-    // Для цієї гри використовуємо перевірене посилання на робочий HTML-файл сайту.
-    link.href=game.title==="Знайди чарівні перлини"
-      ? "/znaydy-charivni-perlyny.html"
-      : urlData.publicUrl;
+    // Зовнішні ігри відкриваємо за збереженим HTTPS-посиланням.
+    link.href=isExternal
+      ? game.storage_path.slice("external:".length)
+      : game.title==="Знайди чарівні перлини"
+        ? "/znaydy-charivni-perlyny.html"
+        : urlData.publicUrl;
     link.target="_blank";link.rel="noopener noreferrer";link.textContent="▶ "+game.title;
     if(game.description)link.title=game.description;
     target.appendChild(link);
@@ -366,15 +371,20 @@ async function loadTeacherGames(){
     const item=document.createElement("article");item.className="game-admin-item";
     const title=document.createElement("h3");title.textContent=game.title;
     const meta=document.createElement("p");meta.className="note";meta.textContent=game.category;
-    const open=document.createElement("a");open.className="game-public-link";open.textContent="Відкрити гру";open.target="_blank";open.rel="noopener noreferrer";open.href=game.title==="Знайди чарівні перлини"
-      ? "/znaydy-charivni-perlyny.html"
-      : supabaseClient.storage.from("games").getPublicUrl(game.storage_path).data.publicUrl;
+    const isExternal=String(game.storage_path||"").startsWith("external:");
+    const open=document.createElement("a");open.className="game-public-link";open.textContent="Відкрити гру";open.target="_blank";open.rel="noopener noreferrer";open.href=isExternal
+      ? game.storage_path.slice("external:".length)
+      : game.title==="Знайди чарівні перлини"
+        ? "/znaydy-charivni-perlyny.html"
+        : supabaseClient.storage.from("games").getPublicUrl(game.storage_path).data.publicUrl;
     const remove=document.createElement("button");remove.type="button";remove.className="button light";remove.textContent="Видалити";
     remove.addEventListener("click",async()=>{
       if(!confirm("Видалити гру «"+game.title+"»?"))return;
       remove.disabled=true;
-      const {error:storageError}=await supabaseClient.storage.from("games").remove([game.storage_path]);
-      if(storageError){remove.disabled=false;alert("Не вдалося видалити файл: "+storageError.message);return;}
+      if(!isExternal){
+        const {error:storageError}=await supabaseClient.storage.from("games").remove([game.storage_path]);
+        if(storageError){remove.disabled=false;alert("Не вдалося видалити файл: "+storageError.message);return;}
+      }
       const {error:dbError}=await supabaseClient.from("games").delete().eq("id",game.id);
       if(dbError){alert("Файл видалено, але запис каталогу не вдалося прибрати: "+dbError.message);}
       await loadTeacherGames();await loadPublicGames();
@@ -384,24 +394,41 @@ async function loadTeacherGames(){
 }
 document.getElementById("gameUploadForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const button=document.getElementById("uploadGameButton"),status=document.getElementById("gameUploadStatus"),file=document.getElementById("gameFile").files[0];
+  const button=document.getElementById("uploadGameButton"),status=document.getElementById("gameUploadStatus");
+  const file=document.getElementById("gameFile").files[0];
+  const externalUrl=document.getElementById("gameExternalUrl").value.trim();
   const title=document.getElementById("gameTitle").value.trim(),description=document.getElementById("gameDescription").value.trim(),category=document.getElementById("gameCategory").value;
-  if(!file){status.textContent="Обери HTML-файл гри.";return;}
-  if(!file.name.toLowerCase().endsWith(".html")){status.textContent="Потрібно завантажити файл із розширенням .html";return;}
-  if(file.size>5*1024*1024){status.textContent="Файл завеликий. Максимальний розмір — 5 МБ.";return;}
+  if((!file&&!externalUrl)||(file&&externalUrl)){status.textContent="Обери один спосіб: HTML-файл або посилання на гру.";return;}
+  if(file&&!file.name.toLowerCase().endsWith(".html")){status.textContent="Потрібно завантажити файл із розширенням .html";return;}
+  if(file&&file.size>5*1024*1024){status.textContent="Файл завеликий. Максимальний розмір — 5 МБ.";return;}
+  if(externalUrl){
+    try{
+      const parsedUrl=new URL(externalUrl);
+      if(parsedUrl.protocol!=="https:"){status.textContent="Посилання має починатися з https://";return;}
+    }catch{status.textContent="Перевір адресу посилання на гру.";return;}
+  }
   const {data:{user}}=await supabaseClient.auth.getUser();
   if(!user){status.textContent="Сесія завершилася. Увійди до кабінету ще раз.";return;}
-  button.disabled=true;status.textContent="Завантажуємо гру…";
-  const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const storagePath=user.id+"/"+crypto.randomUUID()+"-"+cleanName;
+  button.disabled=true;status.textContent=externalUrl?"Додаємо посилання на гру…":"Завантажуємо гру…";
+  let storagePath=null;
   try{
-    const {error:uploadError}=await supabaseClient.storage.from("games").upload(storagePath,file,{contentType:"text/html",upsert:false});
-    if(uploadError){status.textContent="Не вдалося завантажити файл: "+uploadError.message;button.disabled=false;return;}
+    if(externalUrl){
+      storagePath="external:"+externalUrl;
+    }else{
+      const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      storagePath=user.id+"/"+crypto.randomUUID()+"-"+cleanName;
+      const {error:uploadError}=await supabaseClient.storage.from("games").upload(storagePath,file,{contentType:"text/html",upsert:false});
+      if(uploadError){status.textContent="Не вдалося завантажити файл: "+uploadError.message;button.disabled=false;return;}
+    }
     const {error:insertError}=await supabaseClient.from("games").insert({title,description:description||null,category,storage_path:storagePath,is_published:true});
-    if(insertError){await supabaseClient.storage.from("games").remove([storagePath]);status.textContent="Файл завантажено, але не вдалося додати гру до каталогу: "+insertError.message;button.disabled=false;return;}
-    document.getElementById("gameUploadForm").reset();status.textContent="Гру успішно завантажено й опубліковано! Вона вже з’явиться у вибраному розділі.";
+    if(insertError){
+      if(file&&storagePath)await supabaseClient.storage.from("games").remove([storagePath]);
+      status.textContent="Не вдалося додати гру до каталогу: "+insertError.message;button.disabled=false;return;
+    }
+    document.getElementById("gameUploadForm").reset();
+    status.textContent=externalUrl?"Посилання на гру додано й опубліковано!":"Гру успішно завантажено й опубліковано!";
     await loadTeacherGames();await loadPublicGames();
-  }catch(err){status.textContent="Сталася помилка під час завантаження. Спробуй ще раз.";}
+  }catch(err){status.textContent="Сталася помилка під час додавання гри. Спробуй ще раз.";}
   button.disabled=false;
 });
 async function openGameAdmin(){showView("gameAdmin");document.getElementById("gameUploadStatus").textContent="";await loadTeacherGames();}
